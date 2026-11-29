@@ -203,7 +203,7 @@ function namedProjectReadme(name: string): string {
     "",
     `# ${name}`,
     "",
-    "Created in [rocc](https://t3.codes).",
+    "Created in rocc.",
     "",
   ].join("\n");
 }
