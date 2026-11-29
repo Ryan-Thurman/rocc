@@ -258,7 +258,7 @@ const config: ExpoConfig = {
   userInterfaceStyle: "automatic",
   updates: {
     enabled: false,
-    // TODO(owner): upstream's EAS Update URL was removed. Run `eas init` with your own Expo account,
+    // Owner action: upstream's EAS Update URL was removed. Run `eas init` with your own Expo account,
     // then set `updates.url` (https://u.expo.dev/<your-project-id>) and `enabled` back on.
     checkAutomatically: "ON_LOAD",
     fallbackToCacheTimeout: 0,
@@ -269,7 +269,7 @@ const config: ExpoConfig = {
     requireFullScreen: process.env.T3_SHOWCASE_CAPTURE_BUILD === "1",
     bundleIdentifier: iosBundleIdentifier,
     // Avoid Personal Team fallback: it cannot sign App Groups, Apple sign-in or push entitlements.
-    // TODO(owner): set ROCC_APPLE_TEAM_ID to your Apple Developer Team ID (upstream's team id was removed).
+    // Owner action: set ROCC_APPLE_TEAM_ID to your Apple Developer Team ID (upstream's team id was removed).
     ...(repoEnv.ROCC_APPLE_TEAM_ID ? { appleTeamId: repoEnv.ROCC_APPLE_TEAM_ID } : {}),
     associatedDomains: [
       `applinks:${variant.relyingParty}`,
@@ -517,7 +517,7 @@ const config: ExpoConfig = {
       tracesToken: repoEnv.EXPO_PUBLIC_OTLP_TRACES_TOKEN ?? null,
     },
     eas: {
-      // TODO(owner): run `eas init` with your own Expo account to add `projectId` (and `owner` below).
+      // Owner action: run `eas init` with your own Expo account to add `projectId` (and `owner` below).
       observe: { endpointUrl: observeEndpointUrl },
     },
   },
