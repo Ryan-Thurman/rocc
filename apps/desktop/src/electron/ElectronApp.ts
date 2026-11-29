@@ -1,3 +1,4 @@
+import { rebrandText } from "@t3tools/shared/rocc/brand";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -190,7 +191,14 @@ export const make = ElectronApp.of({
   }),
   setAboutPanelOptions: Effect.fn("ElectronApp.setAboutPanelOptions")(function (options) {
     return Effect.sync(() => {
-      Electron.app.setAboutPanelOptions(options);
+      Electron.app.setAboutPanelOptions(
+        Object.fromEntries(
+          Object.entries(options).map(([key, value]) => [
+            key,
+            typeof value === "string" ? rebrandText(value) : value,
+          ]),
+        ),
+      );
     });
   }),
   setAppUserModelId: Effect.fn("ElectronApp.setAppUserModelId")(function (id) {

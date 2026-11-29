@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./rocc/brand": {
+      "types": "./src/rocc/brand.ts",
+      "import": "./src/rocc/brand.ts"
+    },
     "./png": {
       "types": "./src/png.ts",
       "import": "./src/png.ts"

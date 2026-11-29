@@ -1,0 +1,10 @@
+import { describe, expect, it } from "vite-plus/test";
+
+import { m } from "./messages";
+
+describe("web i18n brand substitution", () => {
+  it("shows rocc for English source text and variable values", () => {
+    expect(m("T3 Code is ready")).toBe("rocc is ready");
+    expect(m("Sign in to {product}", { product: "T3 Connect" })).toBe("Sign in to rocc Connect");
+  });
+});

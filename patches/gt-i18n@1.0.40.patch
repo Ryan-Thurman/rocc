@@ -1,20 +1,26 @@
 diff --git a/dist/versionId-BDwkPmu8.mjs b/dist/versionId-BDwkPmu8.mjs
-index 48cc2687aec4b8ba06db2295bec60e95dfaf624f..714172248fd680ae708de7524fd89e1a674bd649 100644
+index 48cc2687aec4b8ba06db2295bec60e95dfaf624f..9f86d9328fadcae88450aeceb339b621c7ff48f1 100644
 --- a/dist/versionId-BDwkPmu8.mjs
 +++ b/dist/versionId-BDwkPmu8.mjs
-@@ -398,8 +398,11 @@ function formatMessage$1(encodedMsg, variables, locales, dataFormat) {
+@@ -398,8 +398,17 @@ function formatMessage$1(encodedMsg, variables, locales, dataFormat) {
  * @param {TranslationOptions} options - The options to interpolate.
  * @returns {string} - The interpolated message.
  */
 +// T3 patch: text without ICU syntax formats to itself, so skip parsing it on every render.
 +const ICU_SYNTAX = /[{}<]|''/;
++// rocc patch: every formatted message (English source, catalogs, variable values) shows "rocc". Keep in
++// step with rebrandText in packages/shared/src/rocc/brand.ts.
  function interpolateIcuMessage(encodedMsg, options) {
++	const text = interpolateIcuMessageUnbranded(encodedMsg, options);
++	return typeof text === "string" ? text.replace(/T3 Connect/g, "rocc Connect").replace(/T3 Code/g, "rocc") : text;
++}
++function interpolateIcuMessageUnbranded(encodedMsg, options) {
  	if (!encodedMsg) return encodedMsg;
 +	if (typeof encodedMsg === "string" && options.$maxChars == null && !ICU_SYNTAX.test(encodedMsg)) return encodedMsg;
  	const source = options.$_fallback;
  	const variables = extractVariables(options);
  	try {
-@@ -637,16 +640,23 @@ function resolveCanonicalLocale$1(locale) {
+@@ -637,16 +646,23 @@ function resolveCanonicalLocale$1(locale) {
  /**
  * Hash a message string
  */
@@ -40,22 +46,28 @@ index 48cc2687aec4b8ba06db2295bec60e95dfaf624f..714172248fd680ae708de7524fd89e1a
  //#endregion
  //#region src/helpers/versionId.ts
 diff --git a/dist/versionId-WIgaTRdx.cjs b/dist/versionId-WIgaTRdx.cjs
-index 6626b2916861acaf5c2094f88e730feaebacd188..3c7cbcbf375bf1c729af2932e9aa50f28586a2e2 100644
+index 6626b2916861acaf5c2094f88e730feaebacd188..5c3a7564e758e1642ef402d0796b8ab72e523152 100644
 --- a/dist/versionId-WIgaTRdx.cjs
 +++ b/dist/versionId-WIgaTRdx.cjs
-@@ -398,8 +398,11 @@ function formatMessage(encodedMsg, variables, locales, dataFormat) {
+@@ -398,8 +398,17 @@ function formatMessage(encodedMsg, variables, locales, dataFormat) {
  * @param {TranslationOptions} options - The options to interpolate.
  * @returns {string} - The interpolated message.
  */
 +// T3 patch: text without ICU syntax formats to itself, so skip parsing it on every render.
 +const ICU_SYNTAX = /[{}<]|''/;
++// rocc patch: every formatted message (English source, catalogs, variable values) shows "rocc". Keep in
++// step with rebrandText in packages/shared/src/rocc/brand.ts.
  function interpolateIcuMessage(encodedMsg, options) {
++	const text = interpolateIcuMessageUnbranded(encodedMsg, options);
++	return typeof text === "string" ? text.replace(/T3 Connect/g, "rocc Connect").replace(/T3 Code/g, "rocc") : text;
++}
++function interpolateIcuMessageUnbranded(encodedMsg, options) {
  	if (!encodedMsg) return encodedMsg;
 +	if (typeof encodedMsg === "string" && options.$maxChars == null && !ICU_SYNTAX.test(encodedMsg)) return encodedMsg;
  	const source = options.$_fallback;
  	const variables = extractVariables(options);
  	try {
-@@ -637,16 +640,23 @@ function resolveCanonicalLocale(locale) {
+@@ -637,16 +646,23 @@ function resolveCanonicalLocale(locale) {
  /**
  * Hash a message string
  */

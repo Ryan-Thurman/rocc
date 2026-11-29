@@ -1,4 +1,5 @@
 import { resolveLocale } from "@t3tools/client-runtime/locales";
+import { rebrandCatalog } from "@t3tools/shared/rocc/brand";
 import * as Effect from "effect/Effect";
 import { decodeOptions, gtFallback } from "gt-i18n";
 import { hashMessage } from "gt-i18n/internal";
@@ -59,7 +60,7 @@ export function onLocaleChange(listener: () => void): () => void {
 const loadCatalog = async (locale: string): Promise<Catalog> => {
   const loaded = loadedCatalogs.get(locale);
   if (loaded) return loaded;
-  const catalog = (await CATALOGS[locale]!()).default;
+  const catalog = rebrandCatalog((await CATALOGS[locale]!()).default);
   loadedCatalogs.set(locale, catalog);
   return catalog;
 };
