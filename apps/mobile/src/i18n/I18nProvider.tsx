@@ -1,4 +1,5 @@
 import { resolveLocaleSelection } from "@t3tools/client-runtime/locales";
+import { rebrandCatalog } from "@t3tools/shared/rocc/brand";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
 import { GTProvider, initializeGT, useLocale } from "gt-react-native";
@@ -29,7 +30,7 @@ const CATALOGS: Readonly<Record<string, () => unknown>> = {
 initializeGT({
   defaultLocale: DEFAULT_LOCALE,
   locales: [...SUPPORTED_LOCALES],
-  loadTranslations: async (locale: string) => CATALOGS[locale]?.() ?? {},
+  loadTranslations: async (locale: string) => rebrandCatalog(CATALOGS[locale]?.() ?? {}),
   // Loaded catalogs never go stale; GT's default 60 s expiry would only reload the same file.
   cacheExpiryTime: null,
 });

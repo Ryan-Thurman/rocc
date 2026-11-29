@@ -1,3 +1,4 @@
+import { rebrandText } from "@t3tools/shared/rocc/brand";
 import type { ContextMenuItem, ContextMenuSource } from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Context from "effect/Context";
@@ -126,6 +127,14 @@ function menuIconImage(dataUrl: string): Option.Option<Electron.NativeImage> {
   }
 }
 
+const rebrandMenuItem = (
+  item: Electron.MenuItemConstructorOptions,
+): Electron.MenuItemConstructorOptions => ({
+  ...item,
+  ...(item.label === undefined ? {} : { label: rebrandText(item.label) }),
+  ...(Array.isArray(item.submenu) ? { submenu: item.submenu.map(rebrandMenuItem) } : {}),
+});
+
 /** @public */
 export const make = Effect.gen(function* () {
   const platform = yield* HostProcess.Platform;
@@ -222,7 +231,9 @@ export const make = Effect.gen(function* () {
     setApplicationMenu: Effect.fn("ElectronMenu.setApplicationMenu")(function (template) {
       return Effect.try({
         try: () => {
-          Electron.Menu.setApplicationMenu(Electron.Menu.buildFromTemplate([...template]));
+          Electron.Menu.setApplicationMenu(
+            Electron.Menu.buildFromTemplate(template.map(rebrandMenuItem)),
+          );
         },
         catch: (cause) =>
           new ElectronMenuOperationError({

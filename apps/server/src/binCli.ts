@@ -6,6 +6,8 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { Argument, Command } from "effect/cli";
+import * as Console from "effect/Console";
+import { rebrandText } from "@t3tools/shared/rocc/brand";
 import * as CliError from "effect/cli/CliError";
 
 import * as NetService from "@t3tools/shared/Net";
@@ -42,6 +44,16 @@ import { themeCommand } from "./cli/theme.ts";
 import { traceCommand } from "./cli/trace.ts";
 import { triageCommand } from "./cli/triage.ts";
 import { connectCommand, statusCommand, upCommand } from "./cli/up.ts";
+
+// rocc fork: --help, errors and command output share the Effect console, so one wrapper rebrands them.
+const rebrandArgs = (args: ReadonlyArray<unknown>) =>
+  args.map((arg) => (typeof arg === "string" ? rebrandText(arg) : arg));
+const roccConsole: Console.Console = Object.assign(Object.create(console), {
+  log: (...args: ReadonlyArray<unknown>) => console.log(...rebrandArgs(args)),
+  info: (...args: ReadonlyArray<unknown>) => console.info(...rebrandArgs(args)),
+  warn: (...args: ReadonlyArray<unknown>) => console.warn(...rebrandArgs(args)),
+  error: (...args: ReadonlyArray<unknown>) => console.error(...rebrandArgs(args)),
+});
 
 const layerCliRuntime = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer);
 
@@ -144,6 +156,7 @@ export function runCli() {
     ),
     Effect.scoped,
     Effect.provide(layerCliRuntime),
+    Effect.provideService(Console.Console, roccConsole),
     NodeRuntime.runMain,
   );
 }
