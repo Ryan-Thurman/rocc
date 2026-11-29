@@ -48,12 +48,19 @@ import { connectCommand, statusCommand, upCommand } from "./cli/up.ts";
 // rocc fork: --help, errors and command output share the Effect console, so one wrapper rebrands them.
 const rebrandArgs = (args: ReadonlyArray<unknown>) =>
   args.map((arg) => (typeof arg === "string" ? rebrandText(arg) : arg));
-const roccConsole: Console.Console = Object.assign(Object.create(console), {
-  log: (...args: ReadonlyArray<unknown>) => console.log(...rebrandArgs(args)),
-  info: (...args: ReadonlyArray<unknown>) => console.info(...rebrandArgs(args)),
-  warn: (...args: ReadonlyArray<unknown>) => console.warn(...rebrandArgs(args)),
-  error: (...args: ReadonlyArray<unknown>) => console.error(...rebrandArgs(args)),
-});
+const withRoccConsole = <A, E, R>(self: Effect.Effect<A, E, R>) =>
+  Console.consoleWith((base) =>
+    Effect.provideService(
+      self,
+      Console.Console,
+      Object.assign(Object.create(base), {
+        log: (...args: ReadonlyArray<unknown>) => base.log(...rebrandArgs(args)),
+        info: (...args: ReadonlyArray<unknown>) => base.info(...rebrandArgs(args)),
+        warn: (...args: ReadonlyArray<unknown>) => base.warn(...rebrandArgs(args)),
+        error: (...args: ReadonlyArray<unknown>) => base.error(...rebrandArgs(args)),
+      }) as Console.Console,
+    ),
+  );
 
 const layerCliRuntime = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer);
 
@@ -156,7 +163,7 @@ export function runCli() {
     ),
     Effect.scoped,
     Effect.provide(layerCliRuntime),
-    Effect.provideService(Console.Console, roccConsole),
+    withRoccConsole,
     NodeRuntime.runMain,
   );
 }
