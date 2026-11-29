@@ -2273,9 +2273,9 @@
   "809d74fd98dd8b0f": "Checka ut funktionsgren och fortsätt",
   "88b4d905ceab8dd2": "Stjärnmärker…",
   "a3b65ac8567c151f": "Tack för stjärnan!",
-  "eaaab38a83bf32cf": "Det hjälper verkligen T3 Code att växa.",
+  "7a989bc7ce89e706": "Det hjälper verkligen rocc att växa.",
   "627b9319f42ac2d5": "Öppna GitHub",
-  "a76da92cec318964": "Gillar du T3 Code?",
+  "77338ec38a21a350": "Gillar du rocc?",
   "7ffe3705e7b0ed0b": "Ge oss en stjärna på GitHub och berätta det!",
   "4c58cf06d9a4496c": "Stjärnmärk på GitHub",
   "5bbf199afe39d5e1": "Stäng",
@@ -5395,7 +5395,7 @@
   "ff734d1382e017f3": "SSH-verifieringsfrågan misslyckades.",
   "d2e686fdfa6ea0d5": "Den här SSH-verifieringsfrågan har gått ut. Försök ansluta igen.",
   "f76ea65218a25f9f": "SSH-verifiering krävs",
-  "d783af11f0615e84": [
+  "f648066eaa0ac846": [
     "Ange lösenordet eller verifieringskoden som krävs av",
     " ",
     {
@@ -5407,7 +5407,7 @@
         "v": "v"
       }
     },
-    ". T3 Code skickar ditt svar till den lokala SSH-processen och behåller det i minnet för att återanvända det för den här värden. T3 Code skriver det inte till disk."
+    ". rocc skickar ditt svar till den lokala SSH-processen och behåller det i minnet för att återanvända det för den här värden. rocc skriver det inte till disk."
   ],
   "1c26f62937f27d39": "SSH-nycklar kan ersätta ett lösenord, men servern kan fortfarande kräva en verifieringskod.",
   "7ac4455553fe632a": "Fortsätt",
@@ -6667,17 +6667,17 @@
   "9e641d0f4dbd3b6f": "Öppna den här prompten",
   "b9b8dae971d448f0": "Den öppnas som ett utkast. Ingenting körs förrän du trycker på Skicka.",
   "261d264df9bd2938": "Öppna den här tråden",
-  "c13814bf1983bede": "Den öppnas i T3 Code om du är ansluten till datorn den körs på.",
+  "51446c8141187108": "Den öppnas i rocc om du är ansluten till datorn den körs på.",
   "4ff182cb5d492675": "Öppnar en av dina trådar.",
   "a42cfd0085b4e0af": "Pull request {pullRequest}",
   "9574097752bf9d26": "Repo {repository}",
   "7a9583bfc01157d7": "Modell {model}",
-  "fcbeef090e9a49cf": "{count, plural, one {T3 Code tog bort {count} dolt tecken. Läs prompten innan du skickar den.} other {T3 Code tog bort {count} dolda tecken. Läs prompten innan du skickar den.}}",
+  "63efb17c456b7f66": "{count, plural, one {rocc tog bort {count} dolt tecken. Läs prompten innan du skickar den.} other {rocc tog bort {count} dolda tecken. Läs prompten innan du skickar den.}}",
   "e81938ba97414f25": "Öppna i appen",
   "fb8165cf69e8b46e": "Öppna i skrivbordsappen",
   "74da45ffb53c3ab1": "Den här prompten hade dolda tecken och kan vara skadlig",
   "2053d7c11214c657": "Fortsätt här",
-  "5765f408ae142259": "Skaffa T3 Code",
+  "b3aa0ab06ec64527": "Skaffa rocc",
   "d2e48075c05360e5": "Kom ihåg mitt val",
   "32fc7d210cbbc615": "Länken bad om {provider}, som inte är konfigurerad här, så din standardmodell används.",
   "9b92881caca4c843": "Länken bad om {model}, som {provider} inte erbjuder här, så dess standardmodell används.",

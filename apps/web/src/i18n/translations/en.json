@@ -2273,9 +2273,9 @@
   "809d74fd98dd8b0f": "Check out feature branch & continue",
   "88b4d905ceab8dd2": "Starring…",
   "a3b65ac8567c151f": "Thanks for the star!",
-  "eaaab38a83bf32cf": "It really helps T3 Code grow.",
+  "7a989bc7ce89e706": "It really helps rocc grow.",
   "627b9319f42ac2d5": "Open GitHub",
-  "a76da92cec318964": "Enjoying T3 Code?",
+  "77338ec38a21a350": "Enjoying rocc?",
   "7ffe3705e7b0ed0b": "Give us a star on GitHub to let us know!",
   "4c58cf06d9a4496c": "Star on GitHub",
   "5bbf199afe39d5e1": "Dismiss",
@@ -5396,7 +5396,7 @@
   "ff734d1382e017f3": "SSH verification prompt failed.",
   "d2e686fdfa6ea0d5": "This SSH verification prompt expired. Try connecting again.",
   "f76ea65218a25f9f": "SSH verification required",
-  "d783af11f0615e84": [
+  "f648066eaa0ac846": [
     "Enter the password or verification code required by",
     " ",
     {
@@ -5408,7 +5408,7 @@
         "v": "v"
       }
     },
-    ". T3 Code passes your response to the local SSH process and keeps it in memory to reuse for this host. T3 Code does not write it to disk."
+    ". rocc passes your response to the local SSH process and keeps it in memory to reuse for this host. rocc does not write it to disk."
   ],
   "1c26f62937f27d39": "SSH keys may replace a password, but your server can still require a verification code.",
   "7ac4455553fe632a": "Continue",
@@ -6668,17 +6668,17 @@
   "9e641d0f4dbd3b6f": "Open this prompt",
   "b9b8dae971d448f0": "It opens as a draft. Nothing runs until you press Send.",
   "261d264df9bd2938": "Open this thread",
-  "c13814bf1983bede": "It opens in T3 Code if you're connected to the machine it runs on.",
+  "51446c8141187108": "It opens in rocc if you're connected to the machine it runs on.",
   "4ff182cb5d492675": "Opens one of your threads.",
   "a42cfd0085b4e0af": "Pull request {pullRequest}",
   "9574097752bf9d26": "Repository {repository}",
   "7a9583bfc01157d7": "Model {model}",
-  "fcbeef090e9a49cf": "{count, plural, one {T3 Code removed {count} hidden character. Read the prompt before you send it.} other {T3 Code removed {count} hidden characters. Read the prompt before you send it.}}",
+  "63efb17c456b7f66": "{count, plural, one {rocc removed {count} hidden character. Read the prompt before you send it.} other {rocc removed {count} hidden characters. Read the prompt before you send it.}}",
   "e81938ba97414f25": "Open in app",
   "fb8165cf69e8b46e": "Open in desktop app",
   "74da45ffb53c3ab1": "This prompt had hidden characters, it may be malicious",
   "2053d7c11214c657": "Continue here",
-  "5765f408ae142259": "Get T3 Code",
+  "b3aa0ab06ec64527": "Get rocc",
   "d2e48075c05360e5": "Remember my choice",
   "32fc7d210cbbc615": "The link asked for {provider}, which is not set up here, so your default model is used.",
   "9b92881caca4c843": "The link asked for {model}, which {provider} does not offer here, so its default model is used.",

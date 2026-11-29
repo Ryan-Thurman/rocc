@@ -2273,9 +2273,9 @@
   "809d74fd98dd8b0f": "Checkoutnij gałąź funkcjonalności i kontynuuj",
   "88b4d905ceab8dd2": "Dodawanie gwiazdki…",
   "a3b65ac8567c151f": "Dzięki za gwiazdkę!",
-  "eaaab38a83bf32cf": "To naprawdę pomaga T3 Code rosnąć.",
+  "7a989bc7ce89e706": "To naprawdę pomaga rocc rosnąć.",
   "627b9319f42ac2d5": "Otwórz GitHuba",
-  "a76da92cec318964": "Podoba Ci się T3 Code?",
+  "77338ec38a21a350": "Podoba Ci się rocc?",
   "7ffe3705e7b0ed0b": "Daj nam gwiazdkę na GitHubie, żebyśmy wiedzieli!",
   "4c58cf06d9a4496c": "Daj gwiazdkę na GitHubie",
   "5bbf199afe39d5e1": "Zamknij",
@@ -5396,7 +5396,7 @@
   "ff734d1382e017f3": "Monit weryfikacji SSH nie powiódł się.",
   "d2e686fdfa6ea0d5": "Ten monit weryfikacji SSH wygasł. Spróbuj połączyć się ponownie.",
   "f76ea65218a25f9f": "Wymagana weryfikacja SSH",
-  "d783af11f0615e84": [
+  "f648066eaa0ac846": [
     "Wpisz hasło lub kod weryfikacyjny wymagany przez",
     " ",
     {
@@ -5408,7 +5408,7 @@
         "v": "v"
       }
     },
-    ". T3 Code przekazuje Twoją odpowiedź do lokalnego procesu SSH i trzyma ją w pamięci, aby ponownie użyć dla tego hosta. T3 Code nie zapisuje jej na dysk."
+    ". rocc przekazuje Twoją odpowiedź do lokalnego procesu SSH i trzyma ją w pamięci, aby ponownie użyć dla tego hosta. rocc nie zapisuje jej na dysk."
   ],
   "1c26f62937f27d39": "Klucze SSH mogą zastąpić hasło, ale Twój serwer może nadal wymagać kodu weryfikacyjnego.",
   "7ac4455553fe632a": "Kontynuuj",
@@ -6668,17 +6668,17 @@
   "9e641d0f4dbd3b6f": "Otwórz ten prompt",
   "b9b8dae971d448f0": "Otwiera się jako wersja robocza. Nic nie zostanie uruchomione, dopóki nie naciśniesz Wyślij.",
   "261d264df9bd2938": "Otwórz ten wątek",
-  "c13814bf1983bede": "Otwiera się w T3 Code, jeśli jesteś połączony z komputerem, na którym działa.",
+  "51446c8141187108": "Otwiera się w rocc, jeśli jesteś połączony z komputerem, na którym działa.",
   "4ff182cb5d492675": "Otwiera jeden z Twoich wątków.",
   "a42cfd0085b4e0af": "Pull request {pullRequest}",
   "9574097752bf9d26": "Repozytorium {repository}",
   "7a9583bfc01157d7": "Model {model}",
-  "fcbeef090e9a49cf": "{count, plural, one {T3 Code usunęło {count} ukryty znak. Przeczytaj prompt przed wysłaniem.} few {T3 Code usunęło {count} ukryte znaki. Przeczytaj prompt przed wysłaniem.} many {T3 Code usunęło {count} ukrytych znaków. Przeczytaj prompt przed wysłaniem.} other {T3 Code usunęło {count} ukrytych znaków. Przeczytaj prompt przed wysłaniem.}}",
+  "63efb17c456b7f66": "{count, plural, one {rocc usunęło {count} ukryty znak. Przeczytaj prompt przed wysłaniem.} few {rocc usunęło {count} ukryte znaki. Przeczytaj prompt przed wysłaniem.} many {rocc usunęło {count} ukrytych znaków. Przeczytaj prompt przed wysłaniem.} other {rocc usunęło {count} ukrytych znaków. Przeczytaj prompt przed wysłaniem.}}",
   "e81938ba97414f25": "Otwórz w aplikacji",
   "fb8165cf69e8b46e": "Otwórz w aplikacji komputerowej",
   "74da45ffb53c3ab1": "Ten prompt zawierał ukryte znaki, może być złośliwy",
   "2053d7c11214c657": "Kontynuuj tutaj",
-  "5765f408ae142259": "Pobierz T3 Code",
+  "b3aa0ab06ec64527": "Pobierz rocc",
   "d2e48075c05360e5": "Zapamiętaj mój wybór",
   "32fc7d210cbbc615": "Ten link prosi o {provider}, który nie jest tutaj skonfigurowany, więc użyto Twojego domyślnego modelu.",
   "9b92881caca4c843": "Ten link prosi o {model}, którego {provider} tutaj nie oferuje, więc użyto jego domyślnego modelu.",

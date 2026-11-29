@@ -2273,9 +2273,9 @@
   "809d74fd98dd8b0f": "Hacer checkout de la rama de funcionalidad y continuar",
   "88b4d905ceab8dd2": "Dando estrella…",
   "a3b65ac8567c151f": "¡Gracias por la estrella!",
-  "eaaab38a83bf32cf": "Ayuda mucho a que T3 Code crezca.",
+  "7a989bc7ce89e706": "Ayuda mucho a que rocc crezca.",
   "627b9319f42ac2d5": "Abrir GitHub",
-  "a76da92cec318964": "¿Te gusta T3 Code?",
+  "77338ec38a21a350": "¿Te gusta rocc?",
   "7ffe3705e7b0ed0b": "¡Danos una estrella en GitHub para que lo sepamos!",
   "4c58cf06d9a4496c": "Dar estrella en GitHub",
   "5bbf199afe39d5e1": "Descartar",
@@ -5394,7 +5394,7 @@
   "ff734d1382e017f3": "Falló la solicitud de verificación SSH.",
   "d2e686fdfa6ea0d5": "Esta solicitud de verificación SSH caducó. Vuelve a intentar conectarte.",
   "f76ea65218a25f9f": "Verificación SSH necesaria",
-  "d783af11f0615e84": [
+  "f648066eaa0ac846": [
     "Introduce la contraseña o el código de verificación que pide",
     " ",
     {
@@ -5406,7 +5406,7 @@
         "v": "v"
       }
     },
-    ". T3 Code pasa tu respuesta al proceso SSH local y la mantiene en memoria para reutilizarla con este host. T3 Code no la escribe en el disco."
+    ". rocc pasa tu respuesta al proceso SSH local y la mantiene en memoria para reutilizarla con este host. rocc no la escribe en el disco."
   ],
   "1c26f62937f27d39": "Las claves SSH pueden sustituir a una contraseña, pero tu servidor puede seguir pidiendo un código de verificación.",
   "7ac4455553fe632a": "Continuar",
@@ -6665,17 +6665,17 @@
   "9e641d0f4dbd3b6f": "Abrir este prompt",
   "b9b8dae971d448f0": "Se abre como borrador. No se ejecuta nada hasta que pulses Enviar.",
   "261d264df9bd2938": "Abrir este hilo",
-  "c13814bf1983bede": "Se abre en T3 Code si estás conectado a la máquina en la que se ejecuta.",
+  "51446c8141187108": "Se abre en rocc si estás conectado a la máquina en la que se ejecuta.",
   "4ff182cb5d492675": "Abre uno de tus hilos.",
   "a42cfd0085b4e0af": "Pull request {pullRequest}",
   "9574097752bf9d26": "Repositorio {repository}",
   "7a9583bfc01157d7": "Modelo {model}",
-  "fcbeef090e9a49cf": "{count, plural, one {T3 Code quitó {count} carácter oculto. Lee el prompt antes de enviarlo.} other {T3 Code quitó {count} caracteres ocultos. Lee el prompt antes de enviarlo.}}",
+  "63efb17c456b7f66": "{count, plural, one {rocc quitó {count} carácter oculto. Lee el prompt antes de enviarlo.} other {rocc quitó {count} caracteres ocultos. Lee el prompt antes de enviarlo.}}",
   "e81938ba97414f25": "Abrir en la app",
   "fb8165cf69e8b46e": "Abrir en la app de escritorio",
   "74da45ffb53c3ab1": "Este prompt tenía caracteres ocultos; puede ser malicioso",
   "2053d7c11214c657": "Continuar aquí",
-  "5765f408ae142259": "Obtener T3 Code",
+  "b3aa0ab06ec64527": "Obtener rocc",
   "d2e48075c05360e5": "Recordar mi elección",
   "32fc7d210cbbc615": "El enlace pedía {provider}, que no está configurado aquí, así que se usa tu modelo predeterminado.",
   "9b92881caca4c843": "El enlace pedía {model}, que {provider} no ofrece aquí, así que se usa su modelo predeterminado.",

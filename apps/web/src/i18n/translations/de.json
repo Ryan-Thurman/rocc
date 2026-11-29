@@ -2273,9 +2273,9 @@
   "809d74fd98dd8b0f": "Feature-Branch auschecken & fortfahren",
   "88b4d905ceab8dd2": "Stern wird vergeben…",
   "a3b65ac8567c151f": "Danke für den Stern!",
-  "eaaab38a83bf32cf": "Das hilft T3 Code wirklich beim Wachsen.",
+  "7a989bc7ce89e706": "Das hilft rocc wirklich beim Wachsen.",
   "627b9319f42ac2d5": "GitHub öffnen",
-  "a76da92cec318964": "Gefällt dir T3 Code?",
+  "77338ec38a21a350": "Gefällt dir rocc?",
   "7ffe3705e7b0ed0b": "Gib uns einen Stern auf GitHub und lass es uns wissen!",
   "4c58cf06d9a4496c": "Stern auf GitHub",
   "5bbf199afe39d5e1": "Verwerfen",
@@ -5396,7 +5396,7 @@
   "ff734d1382e017f3": "SSH-Verifizierungsabfrage fehlgeschlagen.",
   "d2e686fdfa6ea0d5": "Diese SSH-Verifizierungsabfrage ist abgelaufen. Versuche erneut, dich zu verbinden.",
   "f76ea65218a25f9f": "SSH-Verifizierung erforderlich",
-  "d783af11f0615e84": [
+  "f648066eaa0ac846": [
     "Gib das Passwort oder den Verifizierungscode ein, den",
     " ",
     {
@@ -5408,7 +5408,7 @@
         "v": "v"
       }
     },
-    " verlangt. T3 Code gibt deine Antwort an den lokalen SSH-Prozess weiter und hält sie im Arbeitsspeicher, um sie für diesen Host wiederzuverwenden. T3 Code schreibt sie nicht auf die Festplatte."
+    " verlangt. rocc gibt deine Antwort an den lokalen SSH-Prozess weiter und hält sie im Arbeitsspeicher, um sie für diesen Host wiederzuverwenden. rocc schreibt sie nicht auf die Festplatte."
   ],
   "1c26f62937f27d39": "SSH-Schlüssel können ein Passwort ersetzen, aber dein Server kann trotzdem einen Verifizierungscode verlangen.",
   "7ac4455553fe632a": "Weiter",
@@ -6664,17 +6664,17 @@
   "9e641d0f4dbd3b6f": "Diesen Prompt öffnen",
   "b9b8dae971d448f0": "Er öffnet sich als Entwurf. Nichts läuft, bevor du auf Senden drückst.",
   "261d264df9bd2938": "Diesen Thread öffnen",
-  "c13814bf1983bede": "Er öffnet sich in T3 Code, wenn du mit dem Rechner verbunden bist, auf dem er läuft.",
+  "51446c8141187108": "Er öffnet sich in rocc, wenn du mit dem Rechner verbunden bist, auf dem er läuft.",
   "4ff182cb5d492675": "Öffnet einen deiner Threads.",
   "a42cfd0085b4e0af": "Pull Request {pullRequest}",
   "9574097752bf9d26": "Repository {repository}",
   "7a9583bfc01157d7": "Modell {model}",
-  "fcbeef090e9a49cf": "{count, plural, one {T3 Code hat {count} verstecktes Zeichen entfernt. Lies den Prompt, bevor du ihn sendest.} other {T3 Code hat {count} versteckte Zeichen entfernt. Lies den Prompt, bevor du ihn sendest.}}",
+  "63efb17c456b7f66": "{count, plural, one {rocc hat {count} verstecktes Zeichen entfernt. Lies den Prompt, bevor du ihn sendest.} other {rocc hat {count} versteckte Zeichen entfernt. Lies den Prompt, bevor du ihn sendest.}}",
   "e81938ba97414f25": "In der App öffnen",
   "fb8165cf69e8b46e": "In der Desktop-App öffnen",
   "74da45ffb53c3ab1": "Dieser Prompt enthielt versteckte Zeichen und ist möglicherweise bösartig",
   "2053d7c11214c657": "Hier fortfahren",
-  "5765f408ae142259": "T3 Code holen",
+  "b3aa0ab06ec64527": "rocc holen",
   "d2e48075c05360e5": "Meine Auswahl merken",
   "32fc7d210cbbc615": "Der Link verlangte {provider}, das hier nicht eingerichtet ist, daher wird dein Standardmodell verwendet.",
   "9b92881caca4c843": "Der Link verlangte {model}, das {provider} hier nicht anbietet, daher wird dessen Standardmodell verwendet.",
