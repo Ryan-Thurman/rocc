@@ -6,7 +6,9 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { Argument, Command } from "effect/cli";
+import * as Cause from "effect/Cause";
 import * as Console from "effect/Console";
+import * as Runtime from "effect/Runtime";
 import { rebrandText } from "@t3tools/shared/rocc/brand";
 import * as CliError from "effect/cli/CliError";
 
@@ -46,8 +48,11 @@ import { triageCommand } from "./cli/triage.ts";
 import { connectCommand, statusCommand, upCommand } from "./cli/up.ts";
 
 // rocc fork: --help, errors and command output share the Effect console, so one wrapper rebrands them.
+// The CLI is installed as `rocc`, so its command hints (`t3 serve`, `t3 pair`) say `rocc` too.
+export const rebrandCliText = (text: string) =>
+  rebrandText(text).replace(/(^|[\s`'"(])t3 (?=[a-z-])/g, "$1rocc ");
 const rebrandArgs = (args: ReadonlyArray<unknown>) =>
-  args.map((arg) => (typeof arg === "string" ? rebrandText(arg) : arg));
+  args.map((arg) => (typeof arg === "string" ? rebrandCliText(arg) : arg));
 const withRoccConsole = <A, E, R>(self: Effect.Effect<A, E, R>) =>
   Console.consoleWith((base) =>
     Effect.provideService(
@@ -61,6 +66,58 @@ const withRoccConsole = <A, E, R>(self: Effect.Effect<A, E, R>) =>
       }) as Console.Console,
     ),
   );
+
+// runMain logs an unhandled failure after the rebranding console is gone; log it inside instead.
+const reportFailure = <A, E, R>(self: Effect.Effect<A, E, R>) =>
+  Effect.tapCause(self, (cause) =>
+    Cause.hasInterruptsOnly(cause) || !Runtime.getErrorReported(Cause.squash(cause))
+      ? Effect.void
+      : Effect.logError(cause),
+  );
+
+// rocc fork: these commands download an upstream t3 release from GitHub and run it in place of
+// this build, so a background service or update would silently swap the fork for upstream.
+const refuseUpstreamRuntime = <Name extends string, Input, ContextInput, E, R>(
+  command: Command.Command<Name, Input, ContextInput, E, R>,
+  path: string,
+) => {
+  const message = `\`rocc ${path}\` is disabled in this fork: it downloads an upstream pingdotgg/t3code release and runs that instead of this build. Run this build with \`rocc serve\`.`;
+  // Avoid writing `t3 ` here: rebrandCliText would turn it into `rocc `.
+  const disabled =
+    "Disabled in this fork: it would run an upstream t3code release. Use `rocc serve`.";
+  return command.pipe(
+    Command.withShortDescription(disabled),
+    Command.withDescription(disabled),
+    Command.withHandler(() =>
+      Effect.fail(new CliError.UserError({ cause: message, userMessage: message })),
+    ),
+  );
+};
+
+// Rebuilt from `serviceCommand` so subcommands upstream adds later carry over; the rebuild loses
+// their static types, which are upstream's plus the refusal's error.
+type RoccServiceCommand =
+  typeof serviceCommand extends Command.Command<
+    infer Name,
+    infer Input,
+    infer Ctx,
+    infer E,
+    infer R
+  >
+    ? Command.Command<Name, Input, Ctx, E | CliError.UserError, R>
+    : never;
+const roccServiceCommand = Command.make("service").pipe(
+  Command.withDescription(serviceCommand.description ?? ""),
+  Command.withSubcommands(
+    serviceCommand.subcommands
+      .flatMap(({ commands }) => commands)
+      .map((command) =>
+        command.name === "install" || command.name === "update"
+          ? refuseUpstreamRuntime(command, `service ${command.name}`)
+          : command,
+      ),
+  ),
+) as unknown as RoccServiceCommand;
 
 const layerCliRuntime = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer);
 
@@ -114,10 +171,10 @@ export const makeCli = ({ cloudEnabled = hasCloudPublicConfig } = {}) =>
       threadCommand,
       feedbackCommand,
       workflowCommand,
-      upCommand,
+      refuseUpstreamRuntime(upCommand, "up"),
       statusCommand,
-      serviceCommand,
-      updateCommand,
+      roccServiceCommand,
+      refuseUpstreamRuntime(updateCommand, "update"),
       installCommand,
       uninstallCommand,
       // bin.ts runs the bare service invocation; this keeps flags and help working like other commands.
@@ -163,7 +220,8 @@ export function runCli() {
     ),
     Effect.scoped,
     Effect.provide(layerCliRuntime),
+    reportFailure,
     withRoccConsole,
-    NodeRuntime.runMain,
+    NodeRuntime.runMain({ disableErrorReporting: true }),
   );
 }
