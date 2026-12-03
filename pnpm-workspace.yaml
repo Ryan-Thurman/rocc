@@ -319,6 +319,8 @@ patchedDependencies:
   # The v2 SSE reader rescanned its whole buffer on every chunk, so one large OpenCode event
   # (tens of MB) blocked the server's event loop for seconds; it now scans only new text.
   "@opencode-ai/sdk@1.15.13": patches/@opencode-ai__sdk@1.15.13.patch
+  gt-i18n@2.0.0-samsara.15: patches/gt-i18n@2.0.0-samsara.15.patch
+  "@generaltranslation/react-core@12.0.0-samsara.15": patches/@generaltranslation__react-core@12.0.0-samsara.15.patch
 
 # Unmet peers fail resolution, so a pin outside a dependency's peer range is
 # caught when the lockfile changes instead of scrolling past as a warning.
