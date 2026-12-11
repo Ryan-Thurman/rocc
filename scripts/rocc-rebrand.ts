@@ -70,6 +70,7 @@ interface Mapping {
     readonly copies: ReadonlyArray<AssetCopy>;
     readonly icons: ReadonlyArray<AssetCopy>;
     readonly deletes: ReadonlyArray<string>;
+    readonly iconDeletes: ReadonlyArray<string>;
   };
   readonly check: {
     readonly ignore: ReadonlyArray<string>;
@@ -360,7 +361,11 @@ function planAssets(mapping: Mapping, scope: RebrandScope, problems: string[]) {
       }
     }
   }
-  const deletes = mapping.assets.deletes.filter(
+  const removed =
+    scope === "all"
+      ? [...mapping.assets.deletes, ...mapping.assets.iconDeletes]
+      : mapping.assets.iconDeletes;
+  const deletes = removed.filter(
     (file) => inScope(file) && NodeFS.existsSync(NodePath.join(repoRoot, file)),
   );
   return { copies, deletes };

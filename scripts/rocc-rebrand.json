@@ -1136,6 +1136,11 @@
       }
     ],
     "deletes": [
+      "scripts/export-android-icons.ts",
+      "scripts/export-brand-icons.ts",
+      "scripts/lib/icon-export.ts"
+    ],
+    "iconDeletes": [
       "assets/dev/app-icon.icon/Assets/annotations.svg",
       "assets/dev/app-icon.icon/Assets/background.svg",
       "assets/nightly/app-icon.icon/Assets/background.svg",
